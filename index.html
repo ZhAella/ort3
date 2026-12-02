@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilimORT — Подготовка к ОРТ для регионов КР и маркетплейс репетиторов</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .nav-btn.active {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .lang-btn.active {
+            background: var(--text);
+            color: white;
+            border-color: var(--text);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 800px) {
+            .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.1rem;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-dark);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline-white {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .hero-stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .hero-stat-row:last-child { border-bottom: none; }
+
+        /* Features Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Quiz Section */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .subject-pills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .timer-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 25%;
+            transition: width 0.3s;
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            white-space: pre-line;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            text-align: left;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .opt-btn.correct {
+            border-color: var(--secondary);
+            background: #ecfdf5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .opt-btn.wrong {
+            border-color: var(--danger);
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .explanation-box {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        /* Tutors Marketplace */
+        .tutors-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tutor-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tutor-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .ort-score-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-top: 3px;
+        }
+
+        .tutor-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tutor-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Form Modal / Inline Box */
+        .register-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        input, select {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+            background: white;
+        }
+
+        /* Progress Dashboard */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="showSection('home')">🎓 BilimORT <span>KG</span></div>
+    <nav>
+        <button class="nav-btn active" id="nav-home" onclick="showSection('home')">Главная</button>
+        <button class="nav-btn" id="nav-test" onclick="showSection('test')">📝 Пробный ОРТ</button>
+        <button class="nav-btn" id="nav-tutors" onclick="showSection('tutors')">👩‍🏫 Репетиторы-студенты</button>
+        <button class="nav-btn" id="nav-progress" onclick="showSection('progress')">📈 Мой прогресс</button>
+    </nav>
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('ru', this)">РУС</button>
+        <button class="lang-btn" onclick="setLang('kg', this)">КЫР</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- 1. ГЛАВНАЯ СТРАНИЦА -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div>
+                <div class="hero-badge" id="h-badge">Доступное образование для всех регионов КР</div>
+                <h1 id="h-title">Подготовка к ОРТ онлайн — без поездок в Бишкек</h1>
+                <p id="h-sub">Проходи пробные тесты по стандартам ЦООМО, отслеживай рост баллов и занимайся онлайн со студентами топовых вузов, которые уже сдали ОРТ на 210+ баллов.</p>
+                <div class="hero-actions">
+                    <button class="btn-white" onclick="showSection('test')" id="h-btn1">Пройти пробный тест</button>
+                    <button class="btn-outline-white" onclick="showSection('tutors')" id="h-btn2">Найти репетитора</button>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div style="font-weight:700; margin-bottom:10px; font-size:1.05rem;">Почему это работает:</div>
+                <div class="hero-stat-row">
+                    <span>Экономия на дороге и жилье</span>
+                    <b>100% онлайн</b>
+                </div>
+                <div class="hero-stat-row">
+                    <span>Средний балл репетиторов</span>
+                    <b>221 балл ОРТ</b>
+                </div>
+                <div class="hero-stat-row">
+                    <span>Цена онлайн-урока</span>
+                    <b>от 350 сом/час</b>
+                </div>
+                <div class="hero-stat-row">
+                    <span>Языки подготовки</span>
+                    <b>Кыргызча / Русский</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>📝 Пробные тесты как на ОРТ</h3>
+                <p>Таймер реального экзамена, разделы «Математика», «Аналогии и дополнения», «Чтение и понимание» с подробным разбором каждой ошибки.</p>
+            </div>
+            <div class="card">
+                <h3>👩‍🏫 Peer-to-Peer репетиторы</h3>
+                <p>Студенты КТУ «Манас», АУЦА и КГМА с подтверждёнными сертификатами ОРТ ведут онлайн-уроки и делятся лайфхаками сдачи.</p>
+            </div>
+            <div class="card">
+                <h3>📈 Аналитика и прогноз балла</h3>
+                <p>Личный кабинет показывает динамику по неделям, слабые темы и оценивает шансы поступления на бюджет в вузы Кыргызстана.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ПРОБНЫЙ ОРТ -->
+    <section id="test" class="section">
+        <div class="card">
+            <div class="quiz-header">
+                <div class="subject-pills">
+                    <button class="pill active" onclick="selectSubject('math', this)">📐 Математика</button>
+                    <button class="pill" onclick="selectSubject('analogies', this)">🧠 Аналогии и логика</button>
+                </div>
+                <div class="timer-badge">⏱ Осталось: <span id="timer">15:00</span></div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:0.9rem; margin-bottom:0.8rem;">
+                <span id="q-step">Вопрос 1 из 4</span>
+                <span>Верных ответов: <b id="q-score">0</b></span>
+            </div>
+
+            <div class="q-text" id="q-text">Загрузка...</div>
+            <div class="options-list" id="options-list"></div>
+
+            <div class="explanation-box" id="exp-box">
+                <div style="font-weight:700; color:var(--primary-dark); margin-bottom:4px;">💡 Разбор решения:</div>
+                <div id="exp-text"></div>
+            </div>
+
+            <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+                <button class="btn-primary" id="next-q-btn" style="display:none;" onclick="nextQuestion()">Следующий вопрос →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. МАРКЕТПЛЕЙС РЕПЕТИТОРОВ -->
+    <section id="tutors" class="section">
+        <div class="tutors-top">
+            <div>
+                <h2>Студенты-репетиторы с высокими баллами ОРТ</h2>
+                <p style="color:var(--muted);">Все наставники подтвердили свой сертификат ЦООМО. Уроки проходят онлайн (Zoom / Google Meet).</p>
+            </div>
+            <button class="btn-primary" style="background:var(--secondary);" onclick="toggleTutorForm()">+ Стать репетитором и зарабатывать</button>
+        </div>
+
+        <!-- Форма регистрации нового репетитора -->
+        <div class="register-box" id="tutor-reg-box">
+            <h3>Анкета студента-репетитора</h3>
+            <p style="font-size:0.9rem; color:var(--muted);">Сдал ОРТ на 200+ баллов? Зарегистрируйся, укажи свою ставку за час и принимай учеников со всего Кыргызстана.</p>
+            <div class="form-grid">
+                <input type="text" id="t-name" placeholder="Имя и фамилия (напр. Айдана К.)">
+                <input type="text" id="t-uni" placeholder="ВУЗ (напр. КТУ Манас, 2 курс)">
+                <input type="number" id="t-score" placeholder="Балл ОРТ (напр. 224)" min="180" max="245">
+                <select id="t-subj">
+                    <option value="Математика ОРТ">Предмет: Математика ОРТ</option>
+                    <option value="Аналогии и чтение">Предмет: Аналогии и чтение</option>
+                    <option value="Химия и Биология">Предмет: Химия и Биология</option>
+                    <option value="Комплексная подготовка">Комплексная подготовка</option>
+                </select>
+                <input type="number" id="t-price" placeholder="Цена за 1 час (сом, напр. 450)">
+                <select id="t-lang">
+                    <option value="Кыргызча / Русский">Язык: Кыргызча и Русский</option>
+                    <option value="Кыргызча">Язык: Кыргызча</option>
+                    <option value="Русский">Язык: Русский</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="addTutor()">Опубликовать профиль в каталоге</button>
+        </div>
+
+        <!-- Фильтр -->
+        <div style="margin-bottom:1.2rem; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="pill active" onclick="filterTutors('all', this)">Все предметы</button>
+            <button class="pill" onclick="filterTutors('Математика ОРТ', this)">Математика</button>
+            <button class="pill" onclick="filterTutors('Аналогии и чтение', this)">Аналогии и чтение</button>
+            <button class="pill" onclick="filterTutors('Химия и Биология', this)">Химия / Биология</button>
+        </div>
+
+        <div class="grid-3" id="tutors-grid"></div>
+    </section>
+
+    <!-- 4. МОЙ ПРОГРЕСС -->
+    <section id="progress" class="section">
+        <div class="kpi-row">
+            <div class="card">
+                <div style="color:var(--muted); font-size:0.85rem; font-weight:600;">Прогноз балла ОРТ</div>
+                <div class="kpi-num" id="prog-predicted">186</div>
+                <div style="color:var(--secondary); font-size:0.85rem; font-weight:600;">↑ +24 балла за месяц</div>
+            </div>
+            <div class="card">
+                <div style="color:var(--muted); font-size:0.85rem; font-weight:600;">Пройдено пробных тестов</div>
+                <div class="kpi-num" id="prog-count">3</div>
+                <div style="color:var(--muted); font-size:0.85rem;">Регион: Нарынская обл.</div>
+            </div>
+            <div class="card">
+                <div style="color:var(--muted); font-size:0.85rem; font-weight:600;">Запланировано уроков</div>
+                <div class="kpi-num" id="prog-lessons">1</div>
+                <div style="color:var(--primary); font-size:0.85rem; font-weight:600;">Онлайн с наставником</div>
+            </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+            <div class="card">
+                <h3 style="margin-bottom:1rem;">📊 История пробных тестов</h3>
+                <div id="test-history-list"></div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom:1rem;">📅 Мои онлайн-уроки с репетиторами</h3>
+                <div id="booked-lessons-list"></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Переводы главной страницы
+    const langDict = {
+        ru: {
+            badge: "Доступное образование для всех регионов КР",
+            title: "Подготовка к ОРТ онлайн — без поездок в Бишкек",
+            sub: "Проходи пробные тесты по стандартам ЦООМО, отслеживай рост баллов и занимайся онлайн со студентами топовых вузов, которые уже сдали ОРТ на 210+ баллов.",
+            btn1: "Пройти пробный тест",
+            btn2: "Найти репетитора"
+        },
+        kg: {
+            badge: "Кыргызстандын бардык аймактары үчүн жеткиликтүү билим",
+            title: "ЖРТга онлайн даярдык — Бишкекке барбастан",
+            sub: "ББжОБ стандарттары боюнча сыноо тесттерден өт, баллыңдын өсүшүн көзөмөлдө жана ЖРТдан 210+ балл алган мыкты студенттер менен онлайн оку.",
+            btn1: "Сыноо тесттен өтүү",
+            btn2: "Репетитор табуу"
+        }
+    };
+
+    function setLang(lang, btn) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('h-badge').innerText = langDict[lang].badge;
+        document.getElementById('h-title').innerText = langDict[lang].title;
+        document.getElementById('h-sub').innerText = langDict[lang].sub;
+        document.getElementById('h-btn1').innerText = langDict[lang].btn1;
+        document.getElementById('h-btn2').innerText = langDict[lang].btn2;
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('nav-' + id).classList.add('active');
+        if (id === 'progress') renderProgress();
+    }
+
+    // --- ЛОГИКА ПРОБНОГО ТЕСТА ---
+    const testsDB = {
+        math: [
+            {
+                q: "Сравните величины (формат ОРТ):\nКолонка А: 30% от 70\nКолонка Б: 70% от 30",
+                opts: ["А) Колонка А больше", "Б) Колонка Б больше", "В) Величины равны", "Г) Невозможно определить"],
+                correct: 2,
+                exp: "По свойству процентов a% от b всегда равно b% от a. 0.3 × 70 = 21 и 0.7 × 30 = 21. Величины равны."
+            },
+            {
+                q: "Если 2x + 7 = 19, чему равно 4x - 5?",
+                opts: ["А) 19", "Б) 24", "В) 17", "Г) 29"],
+                correct: 0,
+                exp: "Из 2x + 7 = 19 получаем 2x = 12. Умножаем на 2: 4x = 24. Тогда 4x - 5 = 24 - 5 = 19."
+            },
+            {
+                q: "Среднее арифметическое четырёх чисел равно 15. Если три из них равны 10, 14 и 16, найдите четвёртое число.",
+                opts: ["А) 18", "Б) 20", "В) 22", "Г) 15"],
+                correct: 1,
+                exp: "Сумма 4 чисел = 15 × 4 = 60. Сумма трёх известных = 10 + 14 + 16 = 40. Четвёртое число = 60 - 40 = 20."
+            },
+            {
+                q: "Цена товара выросла на 20%, а затем снизилась на 20%. Как изменилась цена по сравнению с первоначальной?",
+                opts: ["А) Не изменилась", "Б) Уменьшилась на 4%", "В) Увеличилась на 4%", "Г) Уменьшилась на 2%"],
+                correct: 1,
+                exp: "Пусть цена была 100 сом. После +20% стала 120 сом. Затем -20% от 120 (это 24 сом) = 96 сом. Итого цена снизилась на 4%."
+            }
+        ],
+        analogies: [
+            {
+                q: "Эталонная пара: КОМПАС : НАПРАВЛЕНИЕ",
+                opts: ["А) Термометр : Температура", "Б) Карта : Дорога", "В) Часы : Будильник", "Г) Весы : Килограмм"],
+                correct: 0,
+                exp: "Логическая связь: «Прибор : Измеряемая/определяемая величина». Компас определяет направление, термометр измеряет температуру."
+            },
+            {
+                q: "Эталонная пара: ЗАСУХА : НЕУРОЖАЙ",
+                opts: ["А) Зима : Снег", "Б) Тренировка : Победа", "В) Болезнь : Лекарство", "Г) Дождь : Зонт"],
+                correct: 1,
+                exp: "Связь «Причина : Следствие». Засуха приводит к неурожаю, упорная тренировка приводит к победе."
+            },
+            {
+                q: "Дополните предложение:\nБлагодаря _______ подготовке к экзамену, выпускник из Нарына получил _______ сертификат.",
+                opts: ["А) поверхностной / красный", "Б) системной / золотой", "В) случайной / обычный", "Г) долгой / бумажный"],
+                correct: 1,
+                exp: "Конструкция «Благодаря...» указывает на положительную причину («системной подготовке»), ведущую к высшему результату («золотой сертификат»)."
+            },
+            {
+                q: "Эталонная пара: АРХИТЕКТОР : ЧЕРТЁЖ",
+                opts: ["А) Композитор : Партитура", "Б) Художник : Кисть", "В) Актер : Сцена", "Г) Врач : Больница"],
+                correct: 0,
+                exp: "Архитектор создает план будущего здания в виде чертежа, а композитор записывает музыкальное произведение в виде партитуры."
+            }
+        ]
+    };
+
+    let curSubj = 'math';
+    let curIdx = 0;
+    let curScore = 0;
+
+    // История тестов для личного кабинета
+    const testHistory = [
+        { date: "25.11.2026", subj: "Математика (Базовый)", score: "162 балла" },
+        { date: "29.11.2026", subj: "Аналогии и чтение", score: "174 балла" },
+        { date: "02.12.2026", subj: "Комплексный мини-ОРТ", score: "186 баллов" }
+    ];
+
+    function selectSubject(subj, btn) {
+        curSubj = subj;
+        curIdx = 0;
+        curScore = 0;
+        document.querySelectorAll('.subject-pills .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const list = testsDB[curSubj];
+        const item = list[curIdx];
+        document.getElementById('q-step').innerText = `Вопрос ${curIdx + 1} из ${list.length}`;
+        document.getElementById('q-score').innerText = curScore;
+        document.getElementById('quiz-progress').style.width = `${((curIdx + 1) / list.length) * 100}%`;
+        document.getElementById('q-text').innerText = item.q;
+
+        const optsDiv = document.getElementById('options-list');
+        optsDiv.innerHTML = '';
+        item.opts.forEach((o, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = o;
+            b.onclick = () => checkAnswer(i, b);
+            optsDiv.appendChild(b);
+        });
+
+        document.getElementById('exp-box').style.display = 'none';
+        document.getElementById('next-q-btn').style.display = 'none';
+    }
+
+    function checkAnswer(idx, btn) {
+        const list = testsDB[curSubj];
+        const item = list[curIdx];
+        const all = document.querySelectorAll('.opt-btn');
+        all.forEach(b => b.disabled = true);
+
+        if (idx === item.correct) {
+            btn.classList.add('correct');
+            curScore++;
+            document.getElementById('q-score').innerText = curScore;
+        } else {
+            btn.classList.add('wrong');
+            all[item.correct].classList.add('correct');
+        }
+
+        document.getElementById('exp-text').innerText = item.exp;
+        document.getElementById('exp-box').style.display = 'block';
+
+        const nextBtn = document.getElementById('next-q-btn');
+        nextBtn.innerText = curIdx < list.length - 1 ? "Следующий вопрос →" : "Завершить тест и сохранить в прогресс ✓";
+        nextBtn.style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        const list = testsDB[curSubj];
+        if (curIdx < list.length - 1) {
+            curIdx++;
+            renderQuestion();
+        } else {
+            const calcOrt = 140 + Math.round((curScore / list.length) * 85);
+            const subjName = curSubj === 'math' ? 'Математика ОРТ' : 'Аналогии и логика';
+            testHistory.unshift({
+                date: "Сегодня",
+                subj: `${subjName} (${curScore}/${list.length})`,
+                score: `${calcOrt} баллов`
+            });
+            document.getElementById('prog-predicted').innerText = calcOrt;
+            alert(`Тест завершён! Твой расчётный балл: ${calcOrt}. Результат добавлен во вкладку «Мой прогресс».`);
+            curIdx = 0;
+            curScore = 0;
+            renderQuestion();
+        }
+    }
+
+    // Таймер имитации ОРТ
+    let secondsLeft = 15 * 60;
+    setInterval(() => {
+        if (secondsLeft > 0) secondsLeft--;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        document.getElementById('timer').innerText = `${m}:${s}`;
+    }, 1000);
+
+    // --- ЛОГИКА МАРКЕТПЛЕЙСА РЕПЕТИТОРОВ ---
+    const tutors = [
+        {
+            name: "Аэлла Ж.",
+            uni: "КТУ «Манас», Менеджмент",
+            score: 226,
+            subj: "Математика ОРТ",
+            lang: "Кыргызча / Русский",
+            price: 450,
+            bio: "Объясняю сложные задачи на сравнение величин простым языком. Помогла 15 школьникам из Иссык-Кульской области поступить на бюджет."
+        },
+        {
+            name: "Нурсултан Т.",
+            uni: "АУЦА, Прикладная математика",
+            score: 231,
+            subj: "Математика ОРТ",
+            lang: "Русский",
+            price: 550,
+            bio: "Обладатель «Золотого сертификата». Учу решать задачи за 40 секунд без лишних вычислений."
+        },
+        {
+            name: "Айпери М.",
+            uni: "КГМА, Лечебное дело",
+            score: 222,
+            subj: "Химия и Биология",
+            lang: "Кыргызча / Русский",
+            price: 400,
+            bio: "Готовлю к предметным тестам ОРТ для поступления в медвузы. Все конспекты и таблицы даю в подарок."
+        },
+        {
+            name: "Данияр Б.",
+            uni: "КТУ «Манас», Комп. инженерия",
+            score: 219,
+            subj: "Аналогии и чтение",
+            lang: "Кыргызча",
+            price: 350,
+            bio: "Разбираем логику аналогий и быстрое чтение текстов на кыргызском языке для выпускников из регионов."
+        }
+    ];
+
+    const bookedLessons = [
+        { tutor: "Аэлла Ж.", subj: "Математика ОРТ", time: "Завтра, 17:00 (Zoom)", status: "Оплачено (450 сом)" }
+    ];
+
+    function renderTutors(filter = 'all') {
+        const grid = document.getElementById('tutors-grid');
+        const filtered = filter === 'all' ? tutors : tutors.filter(t => t.subj === filter);
+
+        grid.innerHTML = filtered.map((t, idx) => `
+            <div class="card tutor-card">
+                <div>
+                    <div class="tutor-header">
+                        <div class="avatar">${t.name[0]}</div>
+                        <div>
+                            <div style="font-weight:700; font-size:1.05rem;">${t.name}</div>
+                            <div style="font-size:0.85rem; color:var(--muted);">${t.uni}</div>
+                            <div class="ort-score-badge">🏆 Сертификат ОРТ: ${t.score} баллов</div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.9rem; color:var(--text);">${t.bio}</p>
+                    <div class="tutor-tags">
+                        <span class="tag">${t.subj}</span>
+                        <span class="tag">${t.lang}</span>
+                    </div>
+                </div>
+                <div class="tutor-footer">
+                    <div>
+                        <span style="font-size:1.15rem; font-weight:800; color:var(--primary);">${t.price} сом</span>
+                        <span style="font-size:0.8rem; color:var(--muted);">/ час</span>
+                    </div>
+                    <button class="btn-primary" onclick="bookTutor('${t.name}', '${t.subj}', ${t.price})">Записаться</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterTutors(subj, btn) {
+        document.querySelectorAll('#tutors .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderTutors(subj);
+    }
+
+    function toggleTutorForm() {
+        const box = document.getElementById('tutor-reg-box');
+        box.style.display = box.style.display === 'none' || box.style.display === '' ? 'block' : 'none';
+    }
+
+    function addTutor() {
+        const name = document.getElementById('t-name').value.trim();
+        const uni = document.getElementById('t-uni').value.trim();
+        const score = parseInt(document.getElementById('t-score').value);
+        const subj = document.getElementById('t-subj').value;
+        const price = parseInt(document.getElementById('t-price').value);
+        const lang = document.getElementById('t-lang').value;
+
+        if (!name || !uni || !score || !price) {
+            alert("Заполните все поля анкеты!");
+            return;
+        }
+
+        tutors.unshift({
+            name,
+            uni,
+            score,
+            subj,
+            lang,
+            price,
+            bio: "Новый наставник платформы BilimORT. Проверенный сертификат ОРТ, индивидуальный план подготовки."
+        });
+
+        renderTutors();
+        document.getElementById('tutor-reg-box').style.display = 'none';
+        alert(`Поздравляем, ${name}! Твой профиль репетитора добавлен в каталог.`);
+    }
+
+    function bookTutor(name, subj, price) {
+        bookedLessons.unshift({
+            tutor: name,
+            subj: subj,
+            time: "Суббота, 15:00 (Онлайн-комната)",
+            status: `Бронь (${price} сом)`
+        });
+        alert(`Вы записались на онлайн-урок к репетитору ${name} (${subj})! Ссылка на урок добавлена во вкладку «Мой прогресс».`);
+    }
+
+    // --- ЛИЧНЫЙ КАБИНЕТ / ПРОГРЕСС ---
+    function renderProgress() {
+        document.getElementById('prog-count').innerText = testHistory.length;
+        document.getElementById('prog-lessons').innerText = bookedLessons.length;
+
+        document.getElementById('test-history-list').innerHTML = testHistory.map(h => `
+            <div class="history-item">
+                <div>
+                    <div style="font-weight:600;">${h.subj}</div>
+                    <div style="font-size:0.8rem; color:var(--muted);">${h.date}</div>
+                </div>
+                <div style="font-weight:800; color:var(--primary);">${h.score}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('booked-lessons-list').innerHTML = bookedLessons.map(l => `
+            <div class="history-item">
+                <div>
+                    <div style="font-weight:600;">${l.tutor} — ${l.subj}</div>
+                    <div style="font-size:0.8rem; color:var(--muted);">${l.time}</div>
+                </div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--secondary);">${l.status}</div>
+            </div>
+        `).join('');
+    }
+
+    renderQuestion();
+    renderTutors();
+    renderProgress();
+</script>
+
+</body>
+  </html>
